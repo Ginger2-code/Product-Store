@@ -8,6 +8,7 @@ import {
   Button,
 } from "@chakra-ui/react";
 import { useColorModeValue } from "../components/ui/color-mode";
+import { toaster } from "../components/ui/toaster";
 
 import { useProductStore } from "../store/product.js"
 
@@ -20,13 +21,26 @@ const CreatePage = () => {
     price: "",
     image: "",
   });
-
   const {createProduct} = useProductStore();
 
   const handleAddProduct = async () => {
     const {success, message} = await createProduct(newProduct);
-    console.log("Success:", success);
-    console.log("Message:", message);
+    if(!success) {
+      toaster.create({
+        title: "Error",
+        description: message,
+        type: "error",
+        closable: true,
+      })
+    } else {
+      toaster.create({
+        title: "Success",
+        description: message,
+        type: "success",
+        closable: true,
+      });
+    }
+    setNewProduct({ name: "", price: "", image: ""});
   }
 
   return (
