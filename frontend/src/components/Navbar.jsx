@@ -20,7 +20,7 @@ const Navbar = () => {
         }}
       >
         <Text
-          fontSize={{ base: "22", sm: "28" }}
+          fontSize={{ base: "20px" }}
           fontWeight={"bold"}
           textTransform={"uppercase"}
           textAlign={"center"}
